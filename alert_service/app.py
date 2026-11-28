@@ -1,13 +1,17 @@
 from fastapi import FastAPI, HTTPException, Query
 import requests
+import os
 
 app = FastAPI(title="Weather Alert Service")
 
 WEATHER_API_URL = "http://weather-service:8000/weather"
 REQUEST_TIMEOUT = 10
 
+ALERT_TEMP_THRESHOLD = float(os.getenv("ALERT_TEMP_THRESHOLD", "30"))
+ALERT_WIND_THRESHOLD = float(os.getenv("ALERT_WIND_THRESHOLD", "40"))
+
 def should_alert(temperature, wind_speed):
-    return temperature > 30 or wind_speed > 40
+    return (temperature > ALERT_TEMP_THRESHOLD or wind_speed > ALERT_WIND_THRESHOLD)
 
 @app.get("/alert")
 def get_alert(city: str = Query(..., min_length=1)):

@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: alert-config
+  namespace: weather-app
+data:
+  ALERT_TEMP_THRESHOLD: !!str 30
+  ALERT_WIND_THRESHOLD: !!str 40
