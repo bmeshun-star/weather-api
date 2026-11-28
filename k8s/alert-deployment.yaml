@@ -27,10 +27,16 @@ spec:
           port: 8001
         initialDelaySeconds: 5
         periodSeconds: 10
-
       livenessProbe:
         httpGet:
           path: /health
           port: 8001
         initialDelaySeconds: 10
         periodSeconds: 20
+      resources:
+        requests:
+          memory: "128Mi"
+          cpu: "100m"
+        limits:
+          memory: "256Mi"
+          cpu: "500m"
