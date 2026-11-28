@@ -3,6 +3,10 @@ import requests
 
 app = FastAPI()
 
+@app.get("/health")
+def health_check():
+    return {"status": "healthy"}
+
 @app.get("/weather")
 def get_weather(city: str):
 

@@ -4,6 +4,10 @@ import os
 
 app = FastAPI(title="Weather Alert Service")
 
+@app.get("/health")
+def health_check():
+    return {"status": "healthy"}
+
 WEATHER_API_URL = "http://weather-service:8000/weather"
 REQUEST_TIMEOUT = 10
 
